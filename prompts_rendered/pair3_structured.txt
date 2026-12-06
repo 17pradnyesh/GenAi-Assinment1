@@ -1,0 +1,34 @@
+You are an expert scientific reviewer. Below are the abstracts of two research papers that address the same question. The two papers conflict with each other on at least one claim.
+
+Paper A (abstract):
+Retrieval Augmented Generation (RAG) has been a powerful tool for Large Language Models (LLMs) to efficiently process overly lengthy contexts. However, recent LLMs like Gemini-1.5 and GPT-4 show exceptional capabilities to understand long contexts directly. We conduct a comprehensive comparison between RAG and long-context (LC) LLMs, aiming to leverage the strengths of both. We benchmark RAG and LC across various public datasets using three latest LLMs. Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance. However, RAG’s significantly lower cost remains a distinct advantage. Based on this observation, we propose SELF-ROUTE, a simple yet effective method that routes queries to RAG or LC based on model self-reflection. SELF-ROUTE significantly reduces the computation cost while maintaining a comparable performance to LC. Our findings provide a guideline for long-context applications of LLMs using RAG and LC.
+
+Paper B (abstract):
+Overcoming the limited context limitations in early-generation LLMs, retrieval-augmented generation (RAG) has been a reliable solution for context-based answer generation in the past. Recently, the emergence of long-context LLMs allows the models to incorporate much longer text sequences, making RAG less attractive. Recent studies show that long-context LLMs significantly outperform RAG in long-context applications. Unlike the existing works favoring the long-context LLM over RAG, we argue that the extremely long context in LLMs suffers from a diminished focus on relevant information and leads to potential degradation in answer quality. This paper revisits the RAG in long-context answer generation. We propose an order-preserve retrieval-augmented generation (OP-RAG) mechanism, which significantly improves the performance of RAG for long-context question-answer applications. With OP-RAG, as the number of retrieved chunks increases, the answer quality initially rises, and then declines, forming an inverted U-shaped curve. There exist sweet points where OP-RAG could achieve higher answer quality with much less tokens than long-context LLM taking the whole context as input. Extensive experiments on public benchmark demonstrate the superiority of our OP-RAG.
+
+Task: Identify the main claim on which Paper A and Paper B conflict, and classify the conflict. Work through these steps in order.
+
+Step 1 - Claims and evidence: For each paper, state its main claim in one sentence, including the key evidence or result it reports.
+Step 2 - Comparison: Say whether the two papers address the same question. Compare their claims, their methods (how they measure or test) and their scope (populations, tasks, settings, definitions). Identify exactly where they differ.
+Step 3 - Classification: Based on Step 2, state the conflicting claim, choose the conflict type, and explain your choice.
+
+Rules:
+- Use only the information in the two abstracts above. Do not use outside knowledge about these papers.
+- Refer to the papers as "Paper A" and "Paper B".
+
+Conflict types (choose exactly one label):
+- contradictory_results: The papers report opposite findings on the same question.
+- methodological_disagreement: The papers disagree about how the question should be measured, tested or evaluated, and this changes what the results mean.
+- replication_failure: One paper tries to reproduce the other paper's result and does not obtain the same result.
+- definition_scope_mismatch: The papers study different things (different populations, tasks or settings) or define a key term differently, so their results are not directly comparable.
+- effect_size_disagreement: The papers agree on the direction of an effect but clearly differ in how large it is.
+- outdated_information: Newer evidence or later developments supersede a claim made in the other paper.
+
+Return a single JSON object with exactly these keys, in this order, and nothing else:
+{"paper_a_claim": "...", "paper_b_claim": "...", "comparison": "...", "conflicting_claim": "...", "conflict_type": "...", "explanation": "..."}
+- paper_a_claim: Step 1, one sentence about Paper A.
+- paper_b_claim: Step 1, one sentence about Paper B.
+- comparison: Step 2, two or three sentences.
+- conflicting_claim: one or two sentences stating the specific claim on which the papers disagree.
+- conflict_type: exactly one of the six labels above.
+- explanation: 2-4 sentences explaining why the papers conflict and why you chose this conflict type.

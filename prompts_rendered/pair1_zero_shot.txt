@@ -1,0 +1,27 @@
+You are an expert scientific reviewer. Below are the abstracts of two research papers that address the same question. The two papers conflict with each other on at least one claim.
+
+Paper A (abstract):
+Recent generations of frontier language models have introduced Large Reasoning Models (LRMs) that generate detailed thinking processes before providing answers. While these models demonstrate improved performance on reasoning benchmarks, their fundamental capabilities, scaling properties, and limitations remain insufficiently understood. Current evaluations primarily focus on established mathematical and coding benchmarks, emphasizing final answer accuracy. However, this evaluation paradigm often suffers from data contamination and does not provide insights into the reasoning traces’ structure and quality. In this work, we systematically investigate these gaps with the help of controllable puzzle environments that allow precise manipulation of compositional complexity while maintaining consistent logical structures. This setup enables the analysis of not only final answers but also the internal reasoning traces, offering insights into how LRMs “think”. Through extensive experimentation across diverse puzzles, we show that frontier LRMs face a complete accuracy collapse beyond certain complexities. Moreover, they exhibit a counterintuitive scaling limit: their reasoning effort increases with problem complexity up to a point, then declines despite having an adequate token budget. By comparing LRMs with their standard LLM counterparts under equivalent inference compute, we identify three performance regimes: (1) low-complexity tasks where standard models surprisingly outperform LRMs, (2) medium-complexity tasks where additional thinking in LRMs demonstrates advantage, and (3) high-complexity tasks where both models experience complete collapse. We found that LRMs have limitations in exact computation: they fail to use explicit algorithms and reason inconsistently across scales and problems. We also investigate the reasoning traces in more depth, studying the patterns of explored solutions and analyzing the models’ computational behavior, shedding light on their strengths, limitations, and ultimately raising questions about the nature for their reasoning capabilities.
+
+Paper B (abstract):
+Shojaee et al. (2025) report that Large Reasoning Models (LRMs) exhibit “accuracy collapse” on planning puzzles beyond certain complexity thresholds. We demonstrate that their findings primarily reflect experimental design limitations rather than fundamental reasoning failures. Our analysis reveals three critical issues: (1) Tower of Hanoi experiments risk exceeding model output token limits, with models explicitly acknowledging these constraints in their outputs; (2) The authors’ automated evaluation framework fails to distinguish between reasoning failures and practical constraints, leading to misclassification of model capabilities; (3) Most concerningly, their River Crossing benchmarks include mathematically impossible instances for N ≥ 6 due to insufficient boat capacity, yet models are scored as failures for not solving these unsolvable problems. When we control for these experimental artifacts, by requesting generating functions instead of exhaustive move lists, preliminary experiments across multiple models indicate high accuracy on Tower of Hanoi instances previously reported as complete failures. These findings highlight the importance of careful experimental design when evaluating AI reasoning capabilities.
+
+Task: Identify the main claim on which Paper A and Paper B conflict, and classify the conflict.
+
+Rules:
+- Use only the information in the two abstracts above. Do not use outside knowledge about these papers.
+- Refer to the papers as "Paper A" and "Paper B".
+
+Conflict types (choose exactly one label):
+- contradictory_results: The papers report opposite findings on the same question.
+- methodological_disagreement: The papers disagree about how the question should be measured, tested or evaluated, and this changes what the results mean.
+- replication_failure: One paper tries to reproduce the other paper's result and does not obtain the same result.
+- definition_scope_mismatch: The papers study different things (different populations, tasks or settings) or define a key term differently, so their results are not directly comparable.
+- effect_size_disagreement: The papers agree on the direction of an effect but clearly differ in how large it is.
+- outdated_information: Newer evidence or later developments supersede a claim made in the other paper.
+
+Return a single JSON object with exactly these keys and nothing else:
+{"conflicting_claim": "...", "conflict_type": "...", "explanation": "..."}
+- conflicting_claim: one or two sentences stating the specific claim on which the papers disagree.
+- conflict_type: exactly one of the six labels above.
+- explanation: 2-4 sentences explaining why the papers conflict and why you chose this conflict type.

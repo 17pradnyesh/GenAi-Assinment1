@@ -1,0 +1,27 @@
+You are an expert scientific reviewer. Below are the abstracts of two research papers that address the same question. The two papers conflict with each other on at least one claim.
+
+Paper A (abstract):
+Generative AI tools hold promise to increase human productivity. This paper presents results from a controlled experiment with GitHub Copilot, an AI pair programmer. Recruited software developers were asked to implement an HTTP server in JavaScript as quickly as possible. The treatment group, with access to the AI pair programmer, completed the task 55.8% faster than the control group. Observed heterogenous effects show promise for AI pair programmers to help people transition into software development careers.
+
+Paper B (abstract):
+Despite widespread adoption, the impact of AI tools on software development in the wild remains understudied. We conduct a randomized controlled trial (RCT) to understand how AI tools at the February–June 2025 frontier affect the productivity of experienced open-source developers. 16 developers with moderate AI experience complete 246 tasks in mature projects on which they have an average of 5 years of prior experience. Each task is randomly assigned to allow or disallow usage of early-2025 AI tools. When AI tools are allowed, developers primarily use Cursor Pro, a popular code editor, and Claude 3.5/3.7 Sonnet. Before starting tasks, developers forecast that allowing AI will reduce completion time by 24%. After completing the study, developers estimate that allowing AI reduced completion time by 20%. Surprisingly, we find that allowing AI actually increases completion time by 19%—AI tooling slowed developers down. This slowdown also contradicts predictions from experts in economics (39% shorter) and ML (38% shorter). To understand this result, we collect and evaluate evidence for 21 properties of our setting that a priori could contribute to the observed slowdown effect—for example, the size and quality standards of projects, or prior developer experience with AI tooling. Although the influence of experimental artifacts cannot be entirely ruled out, the robustness of the slowdown effect across our analyses suggests it is unlikely to primarily be a function of our experimental design.
+
+Task: Identify the main claim on which Paper A and Paper B conflict, and classify the conflict.
+
+Rules:
+- Use only the information in the two abstracts above. Do not use outside knowledge about these papers.
+- Refer to the papers as "Paper A" and "Paper B".
+
+Conflict types (choose exactly one label):
+- contradictory_results: The papers report opposite findings on the same question.
+- methodological_disagreement: The papers disagree about how the question should be measured, tested or evaluated, and this changes what the results mean.
+- replication_failure: One paper tries to reproduce the other paper's result and does not obtain the same result.
+- definition_scope_mismatch: The papers study different things (different populations, tasks or settings) or define a key term differently, so their results are not directly comparable.
+- effect_size_disagreement: The papers agree on the direction of an effect but clearly differ in how large it is.
+- outdated_information: Newer evidence or later developments supersede a claim made in the other paper.
+
+Return a single JSON object with exactly these keys and nothing else:
+{"conflicting_claim": "...", "conflict_type": "...", "explanation": "..."}
+- conflicting_claim: one or two sentences stating the specific claim on which the papers disagree.
+- conflict_type: exactly one of the six labels above.
+- explanation: 2-4 sentences explaining why the papers conflict and why you chose this conflict type.
