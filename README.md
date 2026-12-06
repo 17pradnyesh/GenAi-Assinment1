@@ -47,7 +47,7 @@ Conflict types: `contradictory_results`, `methodological_disagreement`, `replica
 Requirements: Python 3.10+ and a free Gemini API key from Google AI Studio.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 cp .env.example .env          # then paste your key after GEMINI_API_KEY= (the file is git-ignored)
@@ -70,7 +70,7 @@ use `--force` to redo, optionally with `--pairs pair2 --strategies structured`.
 
 | Setting | Value | Why |
 |---|---|---|
-| Model | `gemini-3.8-flash` (change with `--model` or `GEMINI_MODEL`) | Listed as the stable Gemini Flash model in Google's model docs; the model ID is saved in every output file |
+| Model | `gemini-3.5-flash-lite` (change with `--model` or `GEMINI_MODEL`) | Lighter Gemini Flash model used across all runs; the model ID is saved in every output file |
 | Thinking level | `low` (`--thinking-level`) | Fixed so that the prompt, not hidden reasoning effort, is what changes between strategies |
 | Output format | JSON mime type + JSON schema (`--no-schema` to turn the schema off) | Guarantees the keys and restricts `conflict_type` to the six labels |
 | Temperature / top_p / top_k | not sent | Google removed these sampling parameters for the Gemini 3 family, so the API default is used |
@@ -82,8 +82,8 @@ use `--force` to redo, optionally with `--pairs pair2 --strategies structured`.
   choose another label. The files committed in `outputs/` are the results reported in the write-up.
 - The free tier has per-minute and per-day request limits that depend on the model and your project
   (check AI Studio -> Rate limits). One full run needs 6 requests; the script waits 15 s between requests
-  and stops cleanly on a quota error. If `gemini-3.8-flash` has too few free requests per day for you,
-  run `python run.py --list-models` and pass a lighter model, e.g. `--model gemini-3.5-flash-lite`.
+  and stops cleanly on a quota error. If `gemini-3.5-flash-lite` has too few free requests per day for you,
+  run `python run.py --list-models` and pass another model ID with `--model`.
 - The key stays on your machine: it is read from the environment or `.env`, never printed and never
   written to any output file. `.env` is in `.gitignore`.
 
@@ -111,7 +111,7 @@ the whole pipeline against a fake model (including the "skip existing" and "stop
 | `No API key found` | Set `GEMINI_API_KEY` (shell) or create `.env` from `.env.example` |
 | 403 / "API key" / permission error | Create a fresh key in AI Studio, or restrict the key to the Gemini API (AI Studio -> API keys -> your key -> Add restrictions) |
 | 404 model not found | `python run.py --list-models`, then `--model <id from the list>` |
-| 400 about thinking | `--thinking-level low` (the 3.8 Flash model does not accept `minimal`) or `--thinking-level none` |
+| 400 about thinking | `--thinking-level low` (not all models accept `minimal`) or `--thinking-level none` |
 | 400 about schema | `--no-schema` |
 | 429 quota | Wait (daily quotas reset at midnight Pacific), or pick another model with `--model`; finished outputs are kept |
 
@@ -124,4 +124,4 @@ commits in `git log`). The gold JSONs were written by reading the full papers, n
 
 - **Claude (Anthropic)** was used as a coding and writing assistant: it helped to shortlist paper pairs,
   draft the gold-label text from the papers, and write the code, tests and this README.
-- **Gemini API (`gemini-3.8-flash`)** is the model under test; it was used only by `run.py` on the abstracts.
+- **Gemini API (`gemini-3.5-flash-lite`)** is the model under test; it was used only by `run.py` on the abstracts.
