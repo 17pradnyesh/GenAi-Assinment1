@@ -1,0 +1,31 @@
+{
+  "pair_id": "pair2",
+  "strategy": "zero_shot",
+  "conflicting_claim": "Paper A claims that access to generative AI tools increases software development productivity by allowing developers to complete tasks 55.8% faster, whereas Paper B claims that allowing AI tools actually increases task completion time by 19%, thus slowing developers down.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A and Paper B directly contradict each other regarding the fundamental impact of generative AI on software development productivity. While Paper A finds a substantial positive effect with a 55.8% reduction in completion time, Paper B finds a negative effect with a 19% increase in completion time. Because both papers report opposite findings on the same core question of whether AI tools speed up or slow down development tasks, this is classified as a contradictory_results conflict.",
+  "valid": true,
+  "validation_errors": [],
+  "validation_warnings": [],
+  "scaffold": null,
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "thinking_level": "low",
+    "structured_output_schema": true,
+    "seed": null,
+    "max_output_tokens": 16384,
+    "temperature": "not sent (API default)",
+    "sdk": "google-genai 3.7.0",
+    "timestamp_utc": "2026-12-06T14:58:37+00:00",
+    "prompt_sha256": "413d588326b90d6619c0ccd73750fbb96df9ea38e833bd9c6d3e8cbb83e66db0",
+    "abstracts_block_sha256": "7d3884853e149fc9c95dc76cc72597551a539f3ef3b7db7c250d7bf58939c651",
+    "finish_reason": "STOP",
+    "usage": {
+      "prompt_token_count": 761,
+      "candidates_token_count": 174,
+      "thoughts_token_count": null,
+      "total_token_count": 935
+    }
+  },
+  "raw_response": "{\n  \"conflicting_claim\": \"Paper A claims that access to generative AI tools increases software development productivity by allowing developers to complete tasks 55.8% faster, whereas Paper B claims that allowing AI tools actually increases task completion time by 19%, thus slowing developers down.\",\n  \"conflict_type\": \"contradictory_results\",\n  \"explanation\": \"Paper A and Paper B directly contradict each other regarding the fundamental impact of generative AI on software development productivity. While Paper A finds a substantial positive effect with a 55.8% reduction in completion time, Paper B finds a negative effect with a 19% increase in completion time. Because both papers report opposite findings on the same core question of whether AI tools speed up or slow down development tasks, this is classified as a contradictory_results conflict.\"\n}"
+}

@@ -171,12 +171,12 @@ class RealBackendConfigTests(unittest.TestCase):
                 raise RuntimeError("stop before network")
 
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-key-not-real"}):
-            backend = run.GeminiBackend("gemini-3.8-flash", "low", True, None, 1234)
+            backend = run.GeminiBackend("gemini-3.5-flash-lite", "low", True, None, 1234)
         backend.client = mock.Mock(models=Models())
         with self.assertRaises(RuntimeError):
             backend.generate("hello", prompts.response_schema("zero_shot"))
         cfg = captured["config"]
-        self.assertEqual(captured["model"], "gemini-3.8-flash")
+        self.assertEqual(captured["model"], "gemini-3.5-flash-lite")
         self.assertEqual(cfg.response_mime_type, "application/json")
         self.assertEqual(cfg.max_output_tokens, 1234)
         self.assertIsNone(cfg.temperature)

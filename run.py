@@ -32,7 +32,7 @@ RENDERED_DIR = ROOT / "prompts_rendered"
 EVAL_DIR = ROOT / "evaluation"
 
 PAIRS = ("pair1", "pair2", "pair3")
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 THINKING_LEVELS = ("none", "minimal", "low", "medium", "high")
 
 
@@ -388,7 +388,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help=f"Gemini model ID (default: $GEMINI_MODEL or {DEFAULT_MODEL})")
     p.add_argument("--thinking-level", default="low", choices=THINKING_LEVELS,
                    help="fixed for every run so only the prompt changes (default: low). "
-                        "gemini-3.8-flash does not accept 'minimal'; 'none' omits the setting")
+                        "Some models do not accept 'minimal'; 'none' omits the setting")
     p.add_argument("--no-schema", action="store_true",
                    help="do not send a JSON schema (still requests JSON output)")
     p.add_argument("--seed", type=int, default=None, help="optional sampling seed (not sent by default)")

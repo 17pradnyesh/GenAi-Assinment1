@@ -1,0 +1,7 @@
+pair_id,strategy,type_correct,claim_correct,explanation_score_1to5,notes
+pair1,structured,yes,yes,4,"Correct claim and type, names token limits and unsolvable instances; does not restate Paper A's position or mention the evaluation framework."
+pair1,zero_shot,yes,yes,5,"Gold disagreement (real collapse vs evaluation artifact); names token limits, flawed evaluation framework and impossible instances; type justified correctly."
+pair2,structured,no,yes,2,"Claim right but type wrong; Step 2 lists different methods, populations and tasks, yet the explanation ignores them and writes '19% decrease in speed' for 19% more completion time."
+pair2,zero_shot,no,yes,2,"Headline claim right (55.8% faster vs 19% more time) but type wrong: calls it opposite findings on the same question, never mentions the different task, population or tools."
+pair3,structured,yes,yes,3,"Correct claim and type, but the explanation is generic, restates the label ('I chose contradictory_results because...') and cites little evidence."
+pair3,zero_shot,yes,yes,4,Correct claim and type with evidence from both abstracts (consistent LC advantage vs diminished focus); only hints that Paper B argues for its own RAG variant (OP-RAG).

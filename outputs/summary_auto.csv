@@ -1,0 +1,7 @@
+pair_id,strategy,gold_conflict_type,predicted_conflict_type,type_correct_auto,valid_output
+pair1,zero_shot,methodological_disagreement,methodological_disagreement,yes,yes
+pair1,structured,methodological_disagreement,methodological_disagreement,yes,yes
+pair2,zero_shot,definition_scope_mismatch,contradictory_results,no,yes
+pair2,structured,definition_scope_mismatch,contradictory_results,no,yes
+pair3,zero_shot,contradictory_results,contradictory_results,yes,yes
+pair3,structured,contradictory_results,contradictory_results,yes,yes

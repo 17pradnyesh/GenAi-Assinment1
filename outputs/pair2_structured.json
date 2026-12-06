@@ -1,0 +1,35 @@
+{
+  "pair_id": "pair2",
+  "strategy": "structured",
+  "conflicting_claim": "AI tools increase software development productivity by decreasing task completion time versus AI tools decrease software development productivity by increasing task completion time.",
+  "conflict_type": "contradictory_results",
+  "explanation": "The two papers report direct opposite findings regarding the effect of generative AI on software development productivity, with Paper A finding a 55.8% increase in speed and Paper B finding a 19% decrease in speed. Because they report opposite findings on the core question of whether AI speeds up or slows down coding tasks, contradictory_results is the appropriate conflict type.",
+  "valid": true,
+  "validation_errors": [],
+  "validation_warnings": [],
+  "scaffold": {
+    "paper_a_claim": "Paper A claims that providing software developers with an AI pair programmer significantly increases productivity, reporting that the treatment group completed an HTTP server implementation task 55.8% faster than the control group.",
+    "paper_b_claim": "Paper B claims that allowing AI tools actually decreases developer productivity in mature projects, reporting a surprising 19% increase in task completion time for experienced open-source developers.",
+    "comparison": "Both papers address the impact of generative AI tools on software development productivity using controlled experiments. However, they differ in their methodologies, developer populations, and tasks: Paper A tests recruited developers implementing a new JavaScript HTTP server with GitHub Copilot, while Paper B tests experienced open-source developers performing tasks in mature projects using tools like Cursor Pro and Claude Sonnet. Consequently, they arrive at opposite conclusions regarding whether AI tools speed up or slow down development."
+  },
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "thinking_level": "low",
+    "structured_output_schema": true,
+    "seed": null,
+    "max_output_tokens": 16384,
+    "temperature": "not sent (API default)",
+    "sdk": "google-genai 3.7.0",
+    "timestamp_utc": "2026-12-06T14:58:55+00:00",
+    "prompt_sha256": "1f5eb2dadad25dfb2e92bd32494275dd78e8735c9e5ff5d04facfd90e9c26024",
+    "abstracts_block_sha256": "7d3884853e149fc9c95dc76cc72597551a539f3ef3b7db7c250d7bf58939c651",
+    "finish_reason": "STOP",
+    "usage": {
+      "prompt_token_count": 951,
+      "candidates_token_count": 318,
+      "thoughts_token_count": null,
+      "total_token_count": 1269
+    }
+  },
+  "raw_response": "{\n  \"paper_a_claim\": \"Paper A claims that providing software developers with an AI pair programmer significantly increases productivity, reporting that the treatment group completed an HTTP server implementation task 55.8% faster than the control group.\",\n  \"paper_b_claim\": \"Paper B claims that allowing AI tools actually decreases developer productivity in mature projects, reporting a surprising 19% increase in task completion time for experienced open-source developers.\",\n  \"comparison\": \"Both papers address the impact of generative AI tools on software development productivity using controlled experiments. However, they differ in their methodologies, developer populations, and tasks: Paper A tests recruited developers implementing a new JavaScript HTTP server with GitHub Copilot, while Paper B tests experienced open-source developers performing tasks in mature projects using tools like Cursor Pro and Claude Sonnet. Consequently, they arrive at opposite conclusions regarding whether AI tools speed up or slow down development.\",\n  \"conflicting_claim\": \"AI tools increase software development productivity by decreasing task completion time versus AI tools decrease software development productivity by increasing task completion time.\",\n  \"conflict_type\": \"contradictory_results\",\n  \"explanation\": \"The two papers report direct opposite findings regarding the effect of generative AI on software development productivity, with Paper A finding a 55.8% increase in speed and Paper B finding a 19% decrease in speed. Because they report opposite findings on the core question of whether AI speeds up or slows down coding tasks, contradictory_results is the appropriate conflict type.\"\n}"
+}
