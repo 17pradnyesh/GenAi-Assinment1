@@ -1,0 +1,21 @@
+{
+  "pair_id": "YOURLASTNAME-pair1",
+  "domain": "LLM reasoning evaluation (Large Reasoning Models, planning puzzles)",
+  "paper_a": {
+    "title": "The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity",
+    "authors": "Parshin Shojaee, Iman Mirzadeh, Keivan Alizadeh, Maxwell Horton, Samy Bengio, Mehrdad Farajtabar",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2506.06941 (v3, 20 Nov 2025)"
+  },
+  "paper_b": {
+    "title": "The Illusion of the Illusion of Thinking: A Comment on Shojaee et al. (2025)",
+    "authors": "A. Lawsen",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2506.09250 (v2, 16 Jun 2025)"
+  },
+  "conflicting_claim": "Whether the complete accuracy collapse of Large Reasoning Models on Tower of Hanoi and River Crossing at high complexity reflects a real reasoning limit (Shojaee et al.) or is mainly an artifact of the evaluation design, namely output-length limits, move-by-move scoring and unsolvable River Crossing instances (Lawsen).",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Abstract: “we show that frontier LRMs face a complete accuracy collapse beyond certain complexities”; Sec. 4.2.2: “accuracy progressively declines as problem complexity increases until reaching collapse (near-zero accuracy) beyond a model-specific complexity threshold”; Appendix A.1: “Our empirical evidence demonstrates that model failures observed in experiments occur within the context limits in all puzzles.”",
+  "evidence_b": "Abstract: “their findings primarily reflect experimental design limitations rather than fundamental reasoning failures”; Sec. 3: “it is a well-established result [4] that the Missionaries-Cannibals puzzle (and its variants) has no solution for N > 5 with b = 3.”; Sec. 5: “Very high accuracy across tested models (Claude-3.7-Sonnet, Claude Opus 4, OpenAI o3, Google Gemini 2.5), completing in under 5,000 tokens.”",
+  "explanation": "Both papers look at the same puzzle results, where model accuracy drops to about zero at high complexity, and they disagree on how the question should be measured and what the drop means. Shojaee et al. score exact move sequences in controlled puzzles and treat the collapse as a genuine reasoning limit that happens within context limits. Lawsen argues that this protocol confuses output-length limits and unsolvable River Crossing instances with reasoning failure, and reports that asking for a generating function restores high accuracy on Tower of Hanoi, although he notes this was only a preliminary test with few trials."
+}

@@ -1,0 +1,21 @@
+{
+  "pair_id": "YOURLASTNAME-pair2",
+  "domain": "Software engineering / empirical studies of AI coding assistants",
+  "paper_a": {
+    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+    "authors": "Sida Peng, Eirini Kalliamvakou, Peter Cihon, Mert Demirer",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.06590 (v1, 13 Feb 2023)"
+  },
+  "paper_b": {
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "authors": "Joel Becker, Nate Rush, Beth Barnes, David Rein",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2507.09089 (v2, 25 Jul 2025)"
+  },
+  "conflicting_claim": "Whether AI coding assistants speed developers up (Peng et al.: treated developers finished 55.8% faster) or slow them down (Becker et al.: experienced developers took 19% longer with AI allowed).",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Abstract: “The treatment group, with access to the AI pair programmer, completed the task 55.8% faster than the control group.”; Introduction: “programmers were tasked and incentivized to implement an HTTP server in JavaScript as quickly as possible”; Results: “the average completion time from the treated group is 71.17 minutes and 160.89 minutes for the control group”",
+  "evidence_b": "Abstract: “we find that allowing AI actually increases completion time by 19%”; Sec. 1.1: “this task is a) unrepresentative of most software development work”; Sec. 3: “when developers use AI tools, they implement issues in 19% more time on average”",
+  "explanation": "The two headline results point in opposite directions, but the studies measure different things. Peng et al. test GitHub Copilot on one self-contained task, writing an HTTP server in JavaScript, with recruited freelance developers. Becker et al. test Cursor Pro with Claude 3.5/3.7 Sonnet on real issues in mature repositories where 16 experienced maintainers already work, and they criticise the Peng task as unrepresentative. Because the task type, developer population, tools and outcome measure all differ, the two numbers are not directly comparable."
+}
